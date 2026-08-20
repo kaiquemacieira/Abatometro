@@ -1,4 +1,4 @@
-export const metadata = { title: "Offline — CONTAGEM" };
+export const metadata = { title: "Offline, CONTAGEM" };
 
 export default function OfflinePage() {
   const dataSincronizacao = new Date().toLocaleDateString("pt-BR");

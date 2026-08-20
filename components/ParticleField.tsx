@@ -21,7 +21,7 @@ function supportsWebGL(): boolean {
 
 // Detecta dispositivo de baixo desempenho de forma simples: sem WebGL,
 // poucos núcleos de CPU, ou preferência de "reduzir movimento" (do SO
-// ou do toggle manual — passo 7) — em qualquer um desses casos cai pro
+// ou do toggle manual, passo 7), em qualquer um desses casos cai pro
 // fundo estático em gradiente.
 function isLowPerfDevice(): boolean {
   if (!supportsWebGL()) return true;

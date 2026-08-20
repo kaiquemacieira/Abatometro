@@ -1,6 +1,6 @@
 import ImpactCalculator from "@/components/ImpactCalculator";
 
-export const metadata = { title: "Calculadora de impacto — CONTAGEM" };
+export const metadata = { title: "Calculadora de impacto, CONTAGEM" };
 
 export default function ComoPararPage() {
   return (

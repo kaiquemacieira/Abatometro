@@ -25,7 +25,7 @@ export default function ImpactCalculator() {
   // sessionStorage só existe no navegador: lido depois de montado (evita
   // mismatch de hidratação, já que o servidor não tem acesso a ele).
   // Supabase seria a fonte quando houver login; sem autenticação
-  // implementada ainda, o fallback é sessionStorage — dura a sessão do
+  // implementada ainda, o fallback é sessionStorage, dura a sessão do
   // navegador, como pedido na proposta.
   useEffect(() => {
     const saved = window.sessionStorage.getItem(STORAGE_KEY);
@@ -132,7 +132,7 @@ export default function ImpactCalculator() {
       <p className="text-bone-dim text-xs mt-5 max-w-[620px]">
         Estimativa simplificada para fins de conscientização: considera
         consumo médio de 0,3kg de carne/dia a R$32/kg e uma média de 0,3
-        animal poupado por dia — números que precisam ser recalibrados com
+        animal poupado por dia, números que precisam ser recalibrados com
         fontes como IBGE (POF) e FAOSTAT antes de ir ao ar, pra não
         apresentar estimativa como dado exato.
       </p>

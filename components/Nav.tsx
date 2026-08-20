@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ReducedMotionToggle from "./ReducedMotionToggle";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "contador" },
@@ -34,6 +35,7 @@ export default function Nav() {
             ))}
           </div>
           <ReducedMotionToggle />
+          <ThemeToggle />
         </div>
       </div>
     </nav>

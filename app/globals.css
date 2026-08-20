@@ -15,6 +15,22 @@
   --hairline: rgba(238, 240, 228, 0.12);
 }
 
+/* Tema claro, ativado via classe .light no <html> (ver ThemeToggle) */
+:root.light {
+  --bg: #f6f4ec;
+  --bg-raised: #ece9dc;
+  --bg-card: #ffffff;
+  --bone: #16201a;
+  --bone-dim: #5c6b58;
+  --leaf: #4a7a41;
+  --leaf-bright: #2f6b27;
+  --earth: #8f5f2f;
+  --ocean: #2f7684;
+  --blood: #b31217;
+  --blood-bright: #c22a2f;
+  --hairline: rgba(22, 32, 26, 0.12);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-raised: var(--bg-raised);

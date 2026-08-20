@@ -1,4 +1,4 @@
-export const metadata = { title: "Metodologia — CONTAGEM" };
+export const metadata = { title: "Metodologia, CONTAGEM" };
 
 export default function MetodologiaPage() {
   return (
@@ -19,13 +19,13 @@ export default function MetodologiaPage() {
       </p>
       <p className="text-bone-dim max-w-[700px] mb-4">
         O número exibido na tela é, portanto, uma <strong className="text-bone">estimativa
-        contínua</strong> — não uma contagem em tempo real de abates
+        contínua</strong>, não uma contagem em tempo real de abates
         individuais, que não é publicamente auditável segundo a segundo. É a
         melhor aproximação possível a partir de dados oficiais agregados.
       </p>
       <p className="text-bone-dim max-w-[700px] mb-4">
         Os dados são sincronizados uma vez por dia a partir da API da
-        FAOSTAT. Se a sincronização falhar, o valor anterior é mantido — o
+        FAOSTAT. Se a sincronização falhar, o valor anterior é mantido, o
         contador nunca zera ou trava por causa de uma falha de rede.
       </p>
       <p className="text-bone-dim max-w-[700px]">

@@ -20,7 +20,7 @@ export default function Home() {
           </h1>
           <p className="text-bone-dim text-[17px] max-w-[600px] mb-7">
             Uma estimativa contínua, por espécie, baseada em dados anuais da
-            FAOSTAT. Sem julgamento — só o número, e um caminho pra quem
+            FAOSTAT. Sem julgamento, só o número, e um caminho pra quem
             quiser diminuí-lo.
           </p>
           <div className="flex flex-wrap gap-3 mb-11">
@@ -65,7 +65,7 @@ export default function Home() {
         </div>
         <p className="text-bone-dim max-w-[680px] mb-4">
           Cada contador parte do total anual reportado à FAOSTAT e é
-          convertido numa taxa por segundo — uma estimativa, não uma medição
+          convertido numa taxa por segundo, uma estimativa, não uma medição
           em tempo real. Os detalhes completos do cálculo estão na{" "}
           <Link href="/metodologia" className="text-leaf-bright underline">
             página de metodologia

@@ -1,6 +1,6 @@
 import ContactCard from "@/components/ContactCard";
 
-export const metadata = { title: "Contato — CONTAGEM" };
+export const metadata = { title: "Contato, CONTAGEM" };
 
 export default function ContatoPage() {
   return (
@@ -14,17 +14,17 @@ export default function ContatoPage() {
       </p>
       <div className="grid sm:grid-cols-2 gap-4">
         <ContactCard
-          icone="email"
+          tipo="email"
           valor="kaaiqq@gmail.com"
           href="mailto:kaaiqq@gmail.com"
-          nota="Resposta em até alguns dias — melhor canal pra sugestões mais longas."
+          nota="Resposta em até alguns dias, melhor canal pra sugestões mais longas."
         />
         <ContactCard
-          icone="whatsapp"
+          tipo="whatsapp"
           valor="(79) 98852-9932"
           href="https://wa.me/5579988529932"
           target="_blank"
-          nota="Contato mais rápido, direto — clique pra abrir a conversa."
+          nota="Contato mais rápido, direto, clique pra abrir a conversa."
         />
       </div>
     </main>

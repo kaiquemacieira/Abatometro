@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 // Vercel Cron Function (passo 2). Configurada em vercel.json pra rodar
 // 1x/dia. Busca o total anual mais recente da API do FAOSTAT por espécie
-// e regrava data/species.json — com fallback pro dado anterior se a busca
+// e regrava data/species.json, com fallback pro dado anterior se a busca
 // falhar (a fonte não pode ficar sem número por causa de uma falha de rede).
 const FAOSTAT_ENDPOINT =
   "https://faostatservices.fao.org/api/v1/en/data/QCL";

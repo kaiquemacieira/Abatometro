@@ -1,69 +1,89 @@
-import Image from "next/image";
+import Link from "next/link";
+import LiveCounter from "@/components/LiveCounter";
+import ParticleField from "@/components/ParticleField";
+import { getAllSlugs, getRate, getSpecies } from "@/lib/rate";
 
 export default function Home() {
+  const slugs = getAllSlugs();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <header className="relative border-b border-hairline px-7 pt-20 pb-14 overflow-hidden">
+        <ParticleField />
+        <div className="mx-auto max-w-[960px]">
+          <div className="flex items-center gap-2.5 font-mono text-[12.5px] uppercase tracking-[0.18em] text-leaf-bright">
+            <span className="relative inline-flex h-[7px] w-[7px] rounded-full bg-blood-bright shadow-[0_0_8px_var(--color-blood-bright)] animate-pulse" />
+            ao vivo · desde 2026
+          </div>
+          <h1 className="font-display font-semibold text-[clamp(38px,6.4vw,64px)] leading-[1.02] tracking-tight mt-4 mb-3.5">
+            Quantos animais foram <em className="italic font-light text-leaf-bright">abatidos</em> hoje.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-bone-dim text-[17px] max-w-[600px] mb-7">
+            Uma estimativa contínua, por espécie, baseada em dados anuais da
+            FAOSTAT. Sem julgamento — só o número, e um caminho pra quem
+            quiser diminuí-lo.
           </p>
+          <div className="flex flex-wrap gap-3 mb-11">
+            <Link
+              href="/jornada"
+              className="font-mono text-[12.5px] uppercase tracking-[0.05em] px-5 py-3 rounded-sm bg-leaf text-bg font-bold hover:bg-leaf-bright transition-colors"
+            >
+              começar minha jornada
+            </Link>
+            <Link
+              href="/ongs"
+              className="font-mono text-[12.5px] uppercase tracking-[0.05em] px-5 py-3 rounded-sm border border-hairline text-bone hover:border-leaf-bright hover:text-leaf-bright transition-colors"
+            >
+              ver ongs
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {slugs.map((slug) => {
+              const species = getSpecies(slug);
+              if (!species) return null;
+              const isWeight = species.unidade === "kg";
+              return (
+                <Link key={slug} href={`/especie/${slug}`}>
+                  <LiveCounter
+                    ratePerSecond={getRate(slug)}
+                    label={`${species.nome}${isWeight ? " (kg)" : ""}`}
+                  />
+                </Link>
+              );
+            })}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <section className="mx-auto max-w-[960px] px-7 py-16">
+        <div className="flex items-baseline gap-4 mb-3 border-b border-hairline pb-3.5">
+          <span className="font-mono text-earth text-[13px]">01</span>
+          <h2 className="font-display font-medium text-[27px] tracking-tight">
+            De onde vem o número
+          </h2>
         </div>
-      </main>
-    </div>
+        <p className="text-bone-dim max-w-[680px] mb-4">
+          Cada contador parte do total anual reportado à FAOSTAT e é
+          convertido numa taxa por segundo — uma estimativa, não uma medição
+          em tempo real. Os detalhes completos do cálculo estão na{" "}
+          <Link href="/metodologia" className="text-leaf-bright underline">
+            página de metodologia
+          </Link>
+          .
+        </p>
+        <p className="text-bone-dim max-w-[680px]">
+          Se você quer transformar essa consciência em ação, a{" "}
+          <Link href="/jornada" className="text-leaf-bright underline">
+            jornada
+          </Link>{" "}
+          tem um passo a passo sem culpa, e o{" "}
+          <Link href="/como-parar" className="text-leaf-bright underline">
+            comparador de impacto
+          </Link>{" "}
+          mostra o que cada dia sem carne já muda.
+        </p>
+      </section>
+    </main>
   );
 }

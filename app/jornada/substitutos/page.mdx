@@ -1,0 +1,34 @@
+import Link from "next/link";
+import InfoCard from "@/components/InfoCard";
+
+export const metadata = { title: "Substitutos — Jornada — CONTAGEM" };
+
+<main className="mx-auto max-w-[960px] px-7 py-16">
+
+<Link href="/jornada" className="font-mono text-[11px] uppercase tracking-[0.06em] text-bone-dim hover:text-leaf-bright">← jornada</Link>
+
+<h1 className="font-display font-semibold text-[clamp(32px,5vw,48px)] tracking-tight mt-4 mb-3">Guia de substitutos</h1>
+
+<p className="text-bone-dim max-w-[680px] mb-10">O segredo não é achar "a" substituição perfeita — é saber o que você busca em cada prato (textura, sabor, praticidade) e resolver isso especificamente.</p>
+
+<div className="grid gap-4 mb-10">
+
+<InfoCard titulo="textura / mastigação">
+Proteína texturizada de soja (PTS) hidratada e temperada substitui bem carne moída. Jaca verde desfiada funciona pra pratos que pedem algo "puxado", tipo um frango desfiado. Cogumelos (shiitake, paris, portobello) grelhados dão uma mordida mais firme. Seitan é a opção com textura mais próxima de carne fatiada, ótimo em churrasco e grelhados.
+</InfoCard>
+
+<InfoCard titulo="umami / sabor profundo">
+Cogumelos secos hidratados (e a água da hidratação) concentram sabor pra caldos e molhos. Shoyu e missô dão profundidade salgada instantânea. Tomate seco adiciona um umami ácido que funciona bem em massas e ensopados. Levedura nutricional é o curinga pra dar aquele fundo "queijoso"/salgado em qualquer prato.
+</InfoCard>
+
+<InfoCard titulo="praticidade">
+Hambúrgueres e almôndegas vegetais industrializados são uma ponte útil no começo da transição — mais caros e mais processados que cozinhar do zero, mas ajudam a manter a rotina sem fricção enquanto você aprende outras receitas. Use como ponte, não como destino final.
+</InfoCard>
+
+<InfoCard titulo="nutrientes de atenção">
+B12 não existe em quantidade relevante em nenhuma fonte vegetal — suplementação é consenso médico pra quem corta carne, não uma opção. Ferro vegetal (leguminosas, folhas escuras) se absorve melhor com vitamina C na mesma refeição. Ômega-3 tem fontes vegetais (linhaça, chia) mas o perfil é diferente do de peixe. Esse é conteúdo educativo geral — qualquer ajuste de dieta merece acompanhamento de um nutricionista.
+</InfoCard>
+
+</div>
+
+</main>

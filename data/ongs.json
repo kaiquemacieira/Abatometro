@@ -1,0 +1,38 @@
+[
+  {
+    "nome": "Sociedade Vegetariana Brasileira (SVB)",
+    "causa": "veganismo",
+    "resumo": "Referência nacional em incentivo ao veganismo, com pesquisa, campanhas e certificação de produtos veganos.",
+    "site": "https://svb.org.br"
+  },
+  {
+    "nome": "ANDA — Agência de Notícias de Direitos Animais",
+    "causa": "jornalismo",
+    "resumo": "Agência de notícias dedicada exclusivamente à cobertura de pauta de direitos animais no Brasil.",
+    "site": "https://anda.jor.br"
+  },
+  {
+    "nome": "Sea Shepherd Brasil",
+    "causa": "ativismo-de-rua",
+    "resumo": "Ações diretas de conservação marinha e combate à pesca predatória e ao tráfico de animais silvestres.",
+    "site": "https://seashepherdbrasil.org"
+  },
+  {
+    "nome": "Mercy For Animals",
+    "causa": "direito-animal",
+    "resumo": "Organização internacional focada em acabar com a crueldade contra animais na pecuária industrial.",
+    "site": "https://mercyforanimals.org"
+  },
+  {
+    "nome": "Animal Equality Brasil",
+    "causa": "direito-animal",
+    "resumo": "Investigações, campanhas e mudança de política pública para reduzir o sofrimento de animais de fazenda.",
+    "site": "https://animalequality.org.br"
+  },
+  {
+    "nome": "Fórum Nacional de Proteção e Defesa Animal",
+    "causa": "resgate",
+    "resumo": "Articula ONGs de proteção animal em todo o país e apoia ações locais de resgate e adoção.",
+    "site": "https://fnpda.org.br"
+  }
+]

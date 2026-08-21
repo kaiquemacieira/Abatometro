@@ -15,7 +15,9 @@ const STORAGE_KEY = "contagem:tema";
  * hidratação, pra evitar o flash de tema errado no carregamento.
  */
 export default function ThemeToggle() {
-  const [light, setLight] = useState(false);
+  // Claro é o padrão do site (ver themeInitScript em layout.tsx);
+  // o valor real é sincronizado com a classe do <html> no useEffect abaixo.
+  const [light, setLight] = useState(true);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect

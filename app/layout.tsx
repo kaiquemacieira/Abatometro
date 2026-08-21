@@ -86,9 +86,10 @@ export const viewport: Viewport = {
 };
 
 // Aplica a classe .light no <html> antes da hidratação, lendo a preferência
-// salva (ThemeToggle) ou, na ausência dela, o prefers-color-scheme do SO.
+// salva (ThemeToggle) ou, na ausência dela, assumindo claro como padrão em
+// qualquer dispositivo (independente do prefers-color-scheme do SO).
 // Evita o flash do tema errado no primeiro paint.
-const themeInitScript = `(function(){try{var t=localStorage.getItem('contagem:tema');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}if(t==='light'){document.documentElement.classList.add('light');}}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('contagem:tema')||'light';if(t==='light'){document.documentElement.classList.add('light');}}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",

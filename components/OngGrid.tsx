@@ -2,11 +2,16 @@
 
 import { useState } from "react";
 import OngCard from "./OngCard";
-import { CAUSA_LABELS, type Ong, type OngCausa } from "@/lib/ongs";
+import { type Ong, type OngCausa } from "@/lib/ongs";
+import { useLanguage } from "./LanguageProvider";
+import { causaLabels } from "@/lib/i18n/translations";
 
 export default function OngGrid({ ongs }: { ongs: Ong[] }) {
+  const { locale } = useLanguage();
   const [filtro, setFiltro] = useState<OngCausa | "todas">("todas");
-  const causas = Object.keys(CAUSA_LABELS) as OngCausa[];
+  const causas = Object.keys(causaLabels).filter(
+    (c) => c !== "todas"
+  ) as OngCausa[];
   const filtradas =
     filtro === "todas" ? ongs : ongs.filter((o) => o.causa === filtro);
 
@@ -21,7 +26,7 @@ export default function OngGrid({ ongs }: { ongs: Ong[] }) {
               : "border-hairline text-bone-dim hover:text-bone"
           }`}
         >
-          todas
+          {causaLabels.todas[locale]}
         </button>
         {causas.map((causa) => (
           <button
@@ -33,12 +38,15 @@ export default function OngGrid({ ongs }: { ongs: Ong[] }) {
                 : "border-hairline text-bone-dim hover:text-bone"
             }`}
           >
-            {CAUSA_LABELS[causa]}
+            {causaLabels[causa][locale]}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}>
+      <div
+        className="grid gap-4"
+        style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}
+      >
         {filtradas.map((ong) => (
           <OngCard key={ong.nome} ong={ong} />
         ))}

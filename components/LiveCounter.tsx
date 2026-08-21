@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 // 00h00 de 01/01/2026, horário de Brasília (-03:00). O contador nunca
 // reinicia sozinho, só na virada pra 2027 (passo 11), idealmente via
@@ -20,6 +21,7 @@ export default function LiveCounter({
   label,
   decimals = 0,
 }: LiveCounterProps) {
+  const { t } = useLanguage();
   const [display, setDisplay] = useState("0");
   const [flash, setFlash] = useState(false);
   const lastWhole = useRef(0);
@@ -67,7 +69,7 @@ export default function LiveCounter({
       </div>
       <div className="font-mono text-[10.5px] text-bone-dim mt-1.5">
         <strong className="text-blood-bright font-bold">2026</strong>{" "}
-        · contagem contínua desde 1º de janeiro de 2026
+        · {t.counter.continua}
       </div>
     </div>
   );

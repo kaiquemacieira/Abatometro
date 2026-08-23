@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abatômetro
 
-## Getting Started
+Contador em tempo real de animais abatidos no mundo desde **1º de janeiro de 2026**.
 
-First, run the development server:
+Dados baseados em **FAOSTAT 2024** e **SOFIA 2026**.
+
+## Tecnologias
+
+- Next.js 14
+- React 18
+- Framer Motion (useScroll + useVelocity + useSpring)
+- Tailwind CSS
+- TypeScript
+
+## Como rodar
 
 ```bash
+# Instalar dependências
+npm install
+
+# Desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build de produção
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Efeitos implementados
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### useScroll
+- Parallax no fundo
+- Header que “afunda” e desaparece
+- Cards com movimento individual de profundidade
 
-## Learn More
+### useVelocity
+- Inclinação dinâmica (skew) baseada na velocidade do scroll
+- Blur sutil quando o usuário rola muito rápido
+- Escala dos cards reagindo à velocidade
+- Glow do fundo intensifica com scroll rápido
+- Barra indicadora de velocidade no header
 
-To learn more about Next.js, take a look at the following resources:
+### useSpring
+- Contagem suave e natural dos números
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+abatometro/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx          ← Componente principal
+├── package.json
+├── tailwind.config.js
+└── README.md
+```
 
-## Deploy on Vercel
+## Fonte dos dados
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Frangos: 78,5 bilhões/ano
+- Patos: 4,2 bilhões/ano
+- Porcos: 1,5 bilhão/ano
+- Ovelhas: 704 milhões/ano
+- Bois/Vacas: 305 milhões/ano
+- Peixes: 195 bilhões de kg/ano
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fonte: FAOSTAT (Producing Animals/Slaughtered) + SOFIA 2026.

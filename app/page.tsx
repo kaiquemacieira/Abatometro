@@ -7,8 +7,6 @@ import {
   useTransform,
   useScroll,
   useVelocity,
-  useMotionValueEvent,
-  useAnimationFrame,
 } from 'framer-motion';
 
 const DATA_INICIO = new Date('2026-01-01T00:00:00Z').getTime();

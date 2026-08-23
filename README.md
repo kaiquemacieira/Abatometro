@@ -1,70 +1,28 @@
 # Abatômetro
 
-Contador em tempo real de animais abatidos no mundo desde **1º de janeiro de 2026**.
+Contador em tempo real — animais abatidos desde 01/01/2026.
 
-Dados baseados em **FAOSTAT 2024** e **SOFIA 2026**.
+## Deploy na Vercel (arrastar e soltar)
 
-## Tecnologias
+1. Extraia este zip
+2. Na Vercel → Add New Project → Upload a pasta `abatometro`
+3. Framework Preset: Next.js
+4. Clique em Deploy
 
-- Next.js 14
-- React 18
-- Framer Motion (useScroll + useVelocity + useSpring)
-- Tailwind CSS
-- TypeScript
+Pronto. Sem configuração extra.
 
-## Como rodar
+## Local (opcional)
 
 ```bash
-# Instalar dependências
 npm install
-
-# Desenvolvimento
 npm run dev
-
-# Build de produção
-npm run build
-npm start
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+## Stack limpa
 
-## Efeitos implementados
+- next@14.2.35 (patch de segurança)
+- react@18.3.1
+- framer-motion
+- tailwindcss
 
-### useScroll
-- Parallax no fundo
-- Header que “afunda” e desaparece
-- Cards com movimento individual de profundidade
-
-### useVelocity
-- Inclinação dinâmica (skew) baseada na velocidade do scroll
-- Blur sutil quando o usuário rola muito rápido
-- Escala dos cards reagindo à velocidade
-- Glow do fundo intensifica com scroll rápido
-- Barra indicadora de velocidade no header
-
-### useSpring
-- Contagem suave e natural dos números
-
-## Estrutura
-
-```
-abatometro/
-├── app/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx          ← Componente principal
-├── package.json
-├── tailwind.config.js
-└── README.md
-```
-
-## Fonte dos dados
-
-- Frangos: 78,5 bilhões/ano
-- Patos: 4,2 bilhões/ano
-- Porcos: 1,5 bilhão/ano
-- Ovelhas: 704 milhões/ano
-- Bois/Vacas: 305 milhões/ano
-- Peixes: 195 bilhões de kg/ano
-
-Fonte: FAOSTAT (Producing Animals/Slaughtered) + SOFIA 2026.
+Sem lucide-react. Sem outras libs.

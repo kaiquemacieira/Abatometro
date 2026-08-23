@@ -1,19 +1,127 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+:root {
+  --bg: #0f1712;
+  --bg-raised: #16201a;
+  --bg-card: #1a251e;
+  --bone: #eef0e4;
+  --bone-dim: #a3b0a0;
+  --leaf: #5b8c51;
+  --leaf-bright: #8fc47f;
+  --earth: #b07a42;
+  --ocean: #4a92a1;
+  --blood: #b31217;
+  --blood-bright: #e2373d;
+  --hairline: rgba(238, 240, 228, 0.12);
+}
+
+/* Tema claro, ativado via classe .light no <html> (ver ThemeToggle) */
+:root.light {
+  --bg: #f6f4ec;
+  --bg-raised: #ece9dc;
+  --bg-card: #ffffff;
+  --bone: #16201a;
+  --bone-dim: #5c6b58;
+  --leaf: #4a7a41;
+  --leaf-bright: #2f6b27;
+  --earth: #8f5f2f;
+  --ocean: #2f7684;
+  --blood: #b31217;
+  --blood-bright: #c22a2f;
+  --hairline: rgba(22, 32, 26, 0.12);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-card: var(--bg-card);
+  --color-bone: var(--bone);
+  --color-bone-dim: var(--bone-dim);
+  --color-leaf: var(--leaf);
+  --color-leaf-bright: var(--leaf-bright);
+  --color-earth: var(--earth);
+  --color-ocean: var(--ocean);
+  --color-blood: var(--blood);
+  --color-blood-bright: var(--blood-bright);
+  --color-hairline: var(--hairline);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-space-mono);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  background: #09090b;
-  color: white;
-  overflow-x: hidden;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Melhora a performance de animações */
-* {
+body {
+  background: var(--bg);
+  color: var(--bone);
+  font-family: var(--font-sans), sans-serif;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--leaf);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--leaf-bright);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* micro-flash usado pelo LiveCounter a cada tick visível */
+@keyframes counter-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(226, 55, 61, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 2px rgba(226, 55, 61, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(226, 55, 61, 0);
+  }
+}
+
+.counter-flash {
+  animation: counter-flash 0.08s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter-flash {
+    animation: none;
+  }
+}
+
+/* Toggle manual de "reduzir movimento" (passo 7), independente do SO */
+.force-reduced-motion *,
+.force-reduced-motion *::before,
+.force-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

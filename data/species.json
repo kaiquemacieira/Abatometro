@@ -1,0 +1,50 @@
+{
+  "frango": {
+    "nome": "Frango",
+    "slug": "frango",
+    "total_anual": 76200000000,
+    "unidade": "animais",
+    "fonte": "FAOSTAT",
+    "ano_referencia": 2026
+  },
+  "boi": {
+    "nome": "Boi",
+    "slug": "boi",
+    "total_anual": 310000000,
+    "unidade": "animais",
+    "fonte": "FAOSTAT",
+    "ano_referencia": 2026
+  },
+  "porco": {
+    "nome": "Porco",
+    "slug": "porco",
+    "total_anual": 1500000000,
+    "unidade": "animais",
+    "fonte": "FAOSTAT",
+    "ano_referencia": 2026
+  },
+  "peixe": {
+    "nome": "Peixe",
+    "slug": "peixe",
+    "total_anual": 122600000000,
+    "unidade": "kg",
+    "fonte": "FAOSTAT",
+    "ano_referencia": 2026
+  },
+  "pato": {
+    "nome": "Pato",
+    "slug": "pato",
+    "total_anual": 4200000000,
+    "unidade": "animais",
+    "fonte": "FAOSTAT",
+    "ano_referencia": 2026
+  },
+  "ovelha": {
+    "nome": "Ovelha",
+    "slug": "ovelha",
+    "total_anual": 696000000,
+    "unidade": "animais",
+    "fonte": "FAOSTAT",
+    "ano_referencia": 2026
+  }
+}

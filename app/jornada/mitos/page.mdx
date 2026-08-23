@@ -1,0 +1,33 @@
+import Link from "next/link";
+import MythCard from "@/components/MythCard";
+
+export const metadata = {
+  title: "Mitos sobre veganismo",
+  description:
+    "Mito vs. fato sobre dieta vegana, proteína vegetal, custo e transição alimentar, com base em evidência, não em achismo.",
+  alternates: { canonical: "/jornada/mitos" },
+};
+
+<main className="mx-auto max-w-[960px] px-7 py-16">
+
+<Link href="/jornada" className="font-mono text-[11px] uppercase tracking-[0.06em] text-bone-dim hover:text-leaf-bright">← jornada</Link>
+
+<h1 className="font-display font-semibold text-[clamp(32px,5vw,48px)] tracking-tight mt-4 mb-3">Mito vs. fato</h1>
+
+<p className="text-bone-dim max-w-[680px] mb-10">As dúvidas mais comuns sobre reduzir ou parar o consumo de carne, sem discurso, só o que os dados mostram.</p>
+
+<div>
+
+<MythCard mito="Proteína vegetal não é completa." fato="Variedade ao longo do dia (leguminosas + grãos, como arroz e feijão) cobre todos os aminoácidos essenciais, não precisa combinar tudo na mesma refeição." />
+
+<MythCard mito="Veganismo é caro." fato="Feijão, arroz, mandioca, batata-doce e vegetais da estação estão entre os alimentos mais baratos do mercado brasileiro. O que encarece são os produtos veganos processados, que são opcionais." />
+
+<MythCard mito="É tudo ou nada." fato="Redução gradual tem efeito cumulativo real. Trocar duas refeições por semana já significa dezenas de refeições sem carne por ano." />
+
+<MythCard mito="Não dá pra ter força/energia sem carne." fato="Muitos atletas de alta performance seguem dietas vegetarianas ou veganas. O que importa é o total de proteína e calorias ao longo do dia, não a fonte." />
+
+<MythCard mito="Peixe não conta como 'carne de verdade'." fato="Peixes são animais sencientes e a pesca comercial tem impacto ambiental e de bem-estar animal comparável ao de outras proteínas animais." />
+
+</div>
+
+</main>

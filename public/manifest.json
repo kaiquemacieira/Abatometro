@@ -1,0 +1,21 @@
+{
+  "name": "CONTAGEM, veganismo e contador de abate",
+  "short_name": "CONTAGEM",
+  "description": "Contador ao vivo estimado de animais abatidos, projeto de conscientização vegana com diretório de ONGs e guia pra reduzir o consumo de carne.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1712",
+  "theme_color": "#0f1712",
+  "lang": "pt-BR",
+  "categories": ["lifestyle", "food", "education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
